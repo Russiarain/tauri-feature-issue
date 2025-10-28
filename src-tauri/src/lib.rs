@@ -1,7 +1,16 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+#[cfg(feature = "a")]
+#[path = "lib/feature_a.rs"]
+mod feature;
+
+#[cfg(feature = "b")]
+#[path = "lib/feature_b.rs"]
+mod feature;
+
+use feature::greet_impl;
+
 #[tauri::command]
 fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
+    greet_impl(name)
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
